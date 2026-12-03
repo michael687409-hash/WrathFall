@@ -1,0 +1,9 @@
+/build/
+/out/
+/private/
+/generated/
+/graphics-reference/xenia/
+/graphics-reference/probe-build/
+*.xex
+*.xexp
+*.iso
