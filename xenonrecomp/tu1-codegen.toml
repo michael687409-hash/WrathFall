@@ -1,0 +1,33 @@
+[main]
+file_path = "default-tu1.xex"
+out_directory_path = "generated"
+switch_table_file_path = "xenon-switches.toml"
+
+restgprlr_14_address = 0x82B58F30
+savegprlr_14_address = 0x82B58EE0
+restfpr_14_address = 0x82B597EC
+savefpr_14_address = 0x82B597A0
+restvmx_14_address = 0x82B59B38
+savevmx_14_address = 0x82B598A0
+restvmx_64_address = 0x82B59BCC
+savevmx_64_address = 0x82B59934
+
+# The leaf function analyzer stops at these dispatch branches. End each
+# range immediately after the last verified case or default block.
+functions = [
+  { address = 0x8232D728, size = 0xFC },
+  { address = 0x823A1B60, size = 0x160 },
+  { address = 0x8268A260, size = 0x140 },
+  { address = 0x828D1510, size = 0xE0 },
+  { address = 0x828EFB80, size = 0x25C },
+  { address = 0x82BB87D8, size = 0x270 },
+  { address = 0x82BEDDF0, size = 0x260 },
+  { address = 0x82C955C0, size = 0x110 },
+]
+
+# lwz r7,4396(r7) reads Xenos CP_PROG_COUNTER through its MMIO window.
+[[midasm_hook]]
+address = 0x829A6424
+name = "WrathFallReadGpuProgramCounter"
+registers = ["r7"]
+jump_address = 0x829A6428
