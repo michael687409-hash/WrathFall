@@ -2,7 +2,13 @@
 
 WrathFall is a native PC recompilation of the Xbox 360 version of **Asura's Wrath** for 64-bit Windows. Bring your own game disc image and matching title update. You can also import DLC from your own copies.
 
-## Install and play
+## Current development
+
+WrathFall's new PC runtime is being built with XenonRecomp and Vulkan. It has verified the opening 720p frames offline and reached the title menu's rendering setup. The title menu and gameplay are still being brought up.
+
+For builds, tools, and offline tests, start with the [XenonRecomp project](xenonrecomp/README.md).
+
+## Install and play an existing download
 
 For the first build, install Visual Studio Build Tools with the **Desktop development with C++** workload, a Windows SDK, and CMake and Ninja. The launcher uses these to build the PC executable from your game files. [Visual Studio Build Tools download](https://visualstudio.microsoft.com/downloads/)
 
@@ -38,11 +44,11 @@ WrathFall verifies and stages the TU1 patch beside `default.xex` before building
 
 Graphics settings are saved when you choose **Play** or close the launcher. If setup fails, check **Activity** on the **Play** page or open **Logs** from the sidebar.
 
-## Developer notes
+## Developer notes for existing downloads
 
-The target is Xbox 360 title ID `43430817` and media ID `11DFADD6`. TU1 updates the executable from `0.0.0.5` to `0.0.1.5`. The build and runtime use the same patched image. ReXGlue registers the DLC and mounts the local package when the game opens it.
+The target is Xbox 360 title ID `43430817` and media ID `11DFADD6`. TU1 updates the executable from `0.0.0.5` to `0.0.1.5`. Imported game files, generated code, saved data, and build output stay local.
 
-The build uses the pinned ReXGlue SDK 0.11.0 and portable Clang 20.1.8 in `.tools/`. The custom Xbox prompt builds against the matching SDK sources in `.tools/rexglue-sdk-0.11.0/`. Generated code, imported game files, user data, and build output are git-ignored.
+The repository-root CMake project and the existing launcher build commands below target the older runtime, which uses ReXGlue 0.11.0.
 
 From the source directory, configure and build the launcher with CMake. This creates `WrathFall.exe` beside the project manifest and works before you import game files. The full project build also provides the `wrathfall_launcher` target.
 
@@ -60,4 +66,3 @@ start "" /wait WrathFall.exe --codegen
 
 - See the verified memory checks and the remaining gameplay comparisons. [Xbox 360 accuracy](ACCURACY.md)
 - Build or run the standalone graphics checks. [Direct3D 12 renderer](host/renderer_trace/README.md) · [Vulkan renderer](host/renderer_trace/vulkan/README.md)
-- Find the pinned SDK and its storage documentation. [ReXGlue 0.11.0](https://github.com/rexglue/rexglue-sdk/releases/tag/v0.11.0) · [Shader and storage documentation](https://docs.rexglue.com/filesystem/folders-and-storage/)
