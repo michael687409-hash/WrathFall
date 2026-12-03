@@ -1,6 +1,7 @@
-/.tools/
-/local/
-/generated/
+/build/
 /out/
-/userdata/
-/userdata.pending.*/
+/private/
+/generated/
+*.xex
+*.xexp
+*.iso
